@@ -167,8 +167,8 @@ inputs:
     description: 'Container registry and repository to pull image from. Only applicable if customImage is not set.'
   containerRegistryImageVersion:
     required: false
-    default: '3'
-    description: 'Container registry image version. Only applicable if customImage is not set.'
+    default: ''
+    description: 'Pin the container registry image generation. If omitted, the CLI selects the default image. Only applicable if customImage is not set.'
   allowDirtyBuild:
     required: false
     default: ''
