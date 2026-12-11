@@ -32,7 +32,27 @@ export async function run() {
     });
 
     const args = buildCliArgs({
-      getInput: (name) => (name === 'projectPath' ? projectPath : core.getInput(name)),
+      getInput: (name) => {
+        if (name === 'projectPath') return projectPath;
+        const value = core.getInput(name);
+        if (name !== 'containerRegistryImageVersion' || value || core.getInput('customImage')) {
+          return value;
+        }
+
+        const repository = core.getInput('containerRegistryRepository');
+        if (repository && repository !== 'unityci/editor') return '3';
+
+        const versionFile = path.join(projectPath, 'ProjectSettings', 'ProjectVersion.txt');
+        let unityVersion = core.getInput('unityVersion');
+        if (!unityVersion || unityVersion === 'auto') {
+          unityVersion = fs.existsSync(versionFile)
+            ? (fs.readFileSync(versionFile, 'utf8').match(/^m_EditorVersion:\s*(\S+)/m)?.[1] ?? '')
+            : '';
+        }
+
+        const major = Number(unityVersion.match(/^(\d+)\./)?.[1]);
+        return major >= 2022 ? '4' : '3';
+      },
     });
 
     // CodeQL flags this line (js/command-line-injection) since args

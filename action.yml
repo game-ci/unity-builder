@@ -167,8 +167,8 @@ inputs:
     description: 'Container registry and repository to pull image from. Only applicable if customImage is not set.'
   containerRegistryImageVersion:
     required: false
-    default: '3'
-    description: 'Container registry image version. Only applicable if customImage is not set.'
+    default: ''
+    description: 'Container registry image version. For unityci/editor, defaults to 4 for Unity 2022 or newer and 3 for older versions. Custom repositories default to 3. Only applicable if customImage is not set.'
   allowDirtyBuild:
     required: false
     default: ''
